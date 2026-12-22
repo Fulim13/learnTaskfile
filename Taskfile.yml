@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+vars:
+  GREETING: Hello, world!
+
+tasks:
+  # Summary (task --summary default)
+  default:
+    desc: Print a greeting message
+    summary: |
+      This is a testing summary so when run task --summary default 
+      will display the whole summary
+    cmds:
+      - echo "{{.GREETING}}"
+    silent: true                            # task metadata won't print
+
+  # shorter aliases name (task bu)
+  build:
+    aliases:
+      - bu
+    cmds:
+      - go build ./cmd/main.go
+
+
+  # Short Hand Commands
+  build-shorthand: go build ./cmd/main.go    # shorthand commands
+
+  # Set Working Directory
+  run:
+    dir: ./cmd
+    cmds:
+      - go run main.go
+
+
+  # Customize log labels (task deploy ENV=staging),
+  # If don't provide [label], the [label] is the task name
+  # Output: task: [deploy-staging] echo "Deploying to staging"
+  deploy:
+    desc: Deploy the app to a server
+    label: 'deploy-{{.ENV}}'
+    cmds:
+      - echo "Deploying to {{.ENV}}"
+
+  create-folder-and-file:
+    cmds:
+      - task: create-folder
+        vars:
+          FOLDER_NAME: test
+      - cd test && touch test.txt
+
+  # Internal task that only can used by other task
+  create-folder:
+    internal: true
+    cmds:
+      - mkdir -p {{ .FOLDER_NAME }}
