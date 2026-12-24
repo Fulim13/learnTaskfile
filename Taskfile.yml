@@ -55,3 +55,25 @@ tasks:
     internal: true
     cmds:
       - mkdir -p {{ .FOLDER_NAME }}
+
+
+  # Print Variable
+  print-variable:
+    vars:
+      STRING: HELLO WORLD
+      BOOL: true
+      INT: 42
+      FLOAT: 3.14
+      ARRAY: [ 1, 2, 3 ]
+      MAP:
+        map: { A: 1, B: 2, C: 3 }
+    cmds:
+      - echo "{{ .GREETING}}" # Hello, World!
+      - echo "{{ .STRING}}" # HELLO WORLD
+      - echo "{{ .BOOL}}" # true
+      - echo "{{ .INT}}" # 42
+      - echo "{{ .FLOAT}}" # 3.14
+      - echo "{{ index .ARRAY 0}}" # 1
+      - echo "{{ .MAP}}" # map[A:1 B:2 C:3]
+      - echo "{{ .MAP.A}}" # 1
+    silent: true
