@@ -77,3 +77,12 @@ tasks:
       - echo "{{ .MAP}}" # map[A:1 B:2 C:3]
       - echo "{{ .MAP.A}}" # 1
     silent: true
+
+  # Compute a Value
+  build-with-version:
+    vars:
+      GIT_COMMIT_HASH:
+        sh: git log -n 1 --format=%h
+    cmds:
+      - go build -ldflags="-X main.Version={{.GIT_COMMIT_HASH}}" ./cmd/main.go
+
