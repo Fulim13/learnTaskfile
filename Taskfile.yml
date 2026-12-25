@@ -99,3 +99,12 @@ tasks:
   test-ref-list-method:
     cmds:
       - echo "{{index .SERVICES 0}}"
+
+  # Parse JSON or YAML
+  parse-json: # map[a:1 b:2 c:3]
+    vars:
+      JSON: '{"a": 1, "b": 2, "c": 3}'
+      MAP:
+        ref: 'fromJson .JSON'
+    cmds:
+      - echo "{{ .MAP }}"
