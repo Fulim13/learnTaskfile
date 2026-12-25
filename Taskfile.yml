@@ -86,3 +86,16 @@ tasks:
     cmds:
       - go build -ldflags="-X main.Version={{.GIT_COMMIT_HASH}}" ./cmd/main.go
 
+  # Pass lists and maps (ref)
+  test-ref-list:
+    vars:
+      SERVICES: [api, worker]
+    cmds:
+      - task: test-ref-list-method
+        vars:
+          SERVICES:
+            ref: .SERVICES
+
+  test-ref-list-method:
+    cmds:
+      - echo "{{index .SERVICES 0}}"
