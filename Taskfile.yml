@@ -126,3 +126,28 @@ tasks:
       NAME: '{{.NAME | default "default value" }}'
     cmds:
       - echo "{{.NAME}}"
+
+  # Command Line Arguments
+  # 1. task greet NAME=Bob | {{.NAME}}
+  # 2. task go -- run | {{.CLI_ARGS}}
+  # 3. task start:api:2 | {{index .MATCH 0}}
+
+  # Pass named values
+  greet:
+    cmds:
+      - echo "{{ .NAME }}"
+
+
+  # Forward Command arguments
+  go: # run
+    cmds:
+      - echo "{{ .CLI_ARGS }}"
+
+
+  # Capture task-name inputs
+  start:*:*:
+    vars:
+      SVC: '{{index .MATCH 0}}'
+      REP: '{{index .MATCH 1}}'
+    cmds:
+      - echo "Starting {{.SVC}} with {{.REP}} replicas"
