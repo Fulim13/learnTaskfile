@@ -3,7 +3,7 @@
 version: '3'
 
 vars:
-  GREETING: Hello, world!
+  GREETING: Hello, world (global)!
 
 tasks:
   # Summary (task --summary default)
@@ -108,3 +108,21 @@ tasks:
         ref: 'fromJson .JSON'
     cmds:
       - echo "{{ .MAP }}"
+
+  # Precedence (Local > ENV > Global)
+  # Run with test-precendence-env GREETING=from-cli
+  test-precedence-env: # from-cli
+    cmds:
+      - echo "{{.GREETING}}"
+
+  test-precedence-local: # Hello, world (local-task)!
+    vars:
+      GREETING: Hello, world (local-task)!
+    cmds:
+      - echo "{{.GREETING}}"
+
+  test-default-value-if-not-provide-env:
+    vars:
+      NAME: '{{.NAME | default "default value" }}'
+    cmds:
+      - echo "{{.NAME}}"
