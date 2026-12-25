@@ -4,6 +4,7 @@ version: '3'
 
 vars:
   GREETING: Hello, world (global)!
+  ALLOWED_ENVS: [dev, staging, prod]
 
 tasks:
   # Summary (task --summary default)
@@ -151,3 +152,21 @@ tasks:
       REP: '{{index .MATCH 1}}'
     cmds:
       - echo "Starting {{.SVC}} with {{.REP}} replicas"
+
+  # Validation (Must Input Something)
+  release:
+    requires:
+      vars: [VERSION]
+    cmds:
+      - echo "Preparing release {{.VERSION}}"
+
+  deployment:
+    requires:
+      vars:
+        - name: ENV
+          enum: [dev, staging, prod]
+        - name: ENV2
+          enum:
+            ref: .ALLOWED_ENVS
+    cmds:
+      - echo "Deploying to {{.ENV}} and {{.ENV2}}"
