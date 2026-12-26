@@ -305,3 +305,12 @@ tasks:
       - go build -o {{.APP}} main.go    # Task fills this in
       - ./{{.APP}}                      # the app can read PORT
 
+  # Platforms
+  print-platform-setup:
+    cmds:
+      - cmd: echo 'Preparing Windows tools'
+        platforms: [windows]
+      - cmd: echo 'Preparing Unix tools'
+        platforms: [linux, darwin]
+      - echo 'Preparing shared files'
+
