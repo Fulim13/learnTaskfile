@@ -179,3 +179,41 @@ tasks:
         secret: true
     cmds:
       - echo {{.API_TOKEN}}
+
+  # Dependencies
+  setup:
+    run: once
+    cmds:
+      - echo "Setting up"
+
+  lint:
+    deps: [setup]
+    cmds:
+      - go vet ./cmd/main.go
+
+  lint2:
+    deps: [setup]
+    cmds:
+      - go vet ./cmd/main.go
+
+  run-with-deps:
+    deps: [lint, lint2]
+    cmds:
+      - go run ./cmd/main.go
+
+  echo-content:
+    run: when_changed
+    cmds:
+      - echo {{.CONTENT}}
+
+  generate-content:
+    cmds:
+      - task: echo-content
+        vars:
+          CONTENT: 1
+      - task: echo-content
+        vars:
+          CONTENT: 2
+      - task: echo-content
+        vars:
+          CONTENT: 2
