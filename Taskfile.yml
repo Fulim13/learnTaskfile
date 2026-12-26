@@ -292,3 +292,16 @@ tasks:
     cmds:
       - go build -o app{{exeExt}} main.go
 
+  # Environment
+  # vars: only Task sees it. Use it as {{.NAME}}.
+  # env: the programs you run see it too. Use it as $NAME.
+  run-with-env-and-var:
+    dir: ./cmd
+    vars:
+      APP: main
+    env:
+      PORT: "8080"
+    cmds:
+      - go build -o {{.APP}} main.go    # Task fills this in
+      - ./{{.APP}}                      # the app can read PORT
+
