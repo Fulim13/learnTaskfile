@@ -275,3 +275,10 @@ tasks:
     prompt: Remove the directory?
     cmds:
       - rm -rf directory/
+
+  # Cleanup (defer)
+  tmpdir:
+    cmds:
+      - mkdir -p tmpdir
+      - defer: rm -rf tmpdir
+      - echo "Work completed" > tmpdir/result.txt
