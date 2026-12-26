@@ -282,3 +282,13 @@ tasks:
       - mkdir -p tmpdir
       - defer: rm -rf tmpdir
       - echo "Work completed" > tmpdir/result.txt
+
+  # Skip unchanged build:
+  build-with-checksum:
+    dir: ./cmd
+    sources: [main.go]
+    # exeExt is a built-in Task function that adds .exe to the filename on Windows and nothing on Linux or macOS
+    generates: ['app{{exeExt}}']
+    cmds:
+      - go build -o app{{exeExt}} main.go
+
