@@ -7,6 +7,13 @@ vars:
   ALLOWED_ENVS: [dev, staging, prod]
   ENABLE_FEATURE: 'false'
 
+# Including Other task files
+# Run task docs:build
+includes:
+  docs:
+    taskfile: ./docs/Taskfile.yml
+    dir: ./docs
+
 tasks:
   # Summary (task --summary default)
   default:
