@@ -217,3 +217,20 @@ tasks:
       - task: echo-content
         vars:
           CONTENT: 2
+
+  # Loops list
+  greet-list:
+    vars:
+      NAMES: ['Fu Lim', 'Happy Lim']
+    cmds:
+      - for: {var: NAMES}
+        cmd: echo "HELLO {{.ITEM}}"
+
+  # Loops map
+  greet-map:
+    vars:
+      PORTS:
+        map: {api: 8080, worker: 9090}
+    cmds:
+      - for: {var: PORTS}
+        cmd: echo "{{.KEY}} uses port {{.ITEM}}"
