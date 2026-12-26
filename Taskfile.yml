@@ -5,6 +5,7 @@ version: '3'
 vars:
   GREETING: Hello, world (global)!
   ALLOWED_ENVS: [dev, staging, prod]
+  ENABLE_FEATURE: 'false'
 
 tasks:
   # Summary (task --summary default)
@@ -234,3 +235,43 @@ tasks:
     cmds:
       - for: {var: PORTS}
         cmd: echo "{{.KEY}} uses port {{.ITEM}}"
+
+  # Skip a whole task
+  docs:
+    if: test -d docs
+    cmds:
+      - echo 'Building documentation'
+
+  # Skip one command
+  build-with-docs:
+    cmds:
+      - if: test -d docs
+        cmd: echo 'Building documentation'
+      - echo 'Building the application'
+
+  # Check a Task variable
+  feature:
+    if: '{{eq .ENABLE_FEATURE "true" }}'
+    cmds:
+      - echo 'Feature is enabled'
+
+  # Filter loop iterations
+  process-item:
+    cmds:
+      - for: ['a', 'b', 'c']
+        if: '[ "{{.ITEM}}" != "b" ]'
+        cmd: echo "processing {{.ITEM}}"
+
+  # Precondition
+  generate-directory:
+    preconditions:
+      - sh: test -f .env
+        msg: 'Create a .env file before generate directory'
+    cmds:
+      - mkdir -p directory
+
+  # Prompt
+  clean:
+    prompt: Remove the directory?
+    cmds:
+      - rm -rf directory/
